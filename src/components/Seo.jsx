@@ -16,7 +16,8 @@ const Seo = ({
   ogTitle,
   ogDescription,
   ogUrl,
-  ogImage = 'https://www.system-pro.tech/assets/javenit-favicon-s8W2CkgX.jpeg',
+  ogType = 'website',
+  ogImage = 'https://www.system-pro.tech/social-preview.jpg',
   twitterTitle,
   twitterDescription,
   twitterImage
@@ -48,7 +49,7 @@ const Seo = ({
       { property: 'og:title', content: ogTitle || title },
       { property: 'og:description', content: ogDescription || description },
       { property: 'og:url', content: ogUrl || canonical },
-      { property: 'og:type', content: 'website' },
+      { property: 'og:type', content: ogType },
       { property: 'og:image', content: ogImage },
     ];
 
@@ -79,7 +80,7 @@ const Seo = ({
       }
       tag.content = content;
     });
-  }, [title, description, canonical, ogTitle, ogDescription, ogUrl, ogImage, twitterTitle, twitterDescription, twitterImage]);
+  }, [title, description, canonical, ogTitle, ogDescription, ogUrl, ogType, ogImage, twitterTitle, twitterDescription, twitterImage]);
 
   return null;
 };
@@ -93,7 +94,7 @@ export const seoConfig = {
     ogTitle: 'Senior Software Engineering, Modernization & AI Integration | SystemPro Tech',
     ogDescription: 'Founder-led consultancy for modernization, SaaS rescue, APIs, cloud delivery, and practical AI/RAG integration.',
     ogUrl: 'https://www.system-pro.tech/',
-    ogImage: 'https://www.system-pro.tech/assets/javenit-favicon-s8W2CkgX.jpeg',
+    ogImage: 'https://www.system-pro.tech/social-preview.jpg',
   },
   // Service pages
   services: {

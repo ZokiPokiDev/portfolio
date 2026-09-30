@@ -1,5 +1,6 @@
 import { servicePackages } from "../base/campaign";
 import { trackEvent } from "../hooks/useCampaignTracking";
+import { Link } from "react-router-dom";
 
 const ServicePackages = () => (
   <section id="packages" className="campaign-section">
@@ -26,13 +27,13 @@ const ServicePackages = () => (
             ))}
           </ul>
           <small>{service.bestFor}</small>
-          <a
-            href="#lead-capture"
+          <Link
+            to={`/?package=${service.id}#lead-capture`}
             className="project-open"
             onClick={() => trackEvent("cta_click", { package: service.id, target: "lead-capture" })}
           >
             Discuss this package
-          </a>
+          </Link>
         </article>
       ))}
     </div>

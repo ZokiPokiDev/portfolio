@@ -1,3 +1,5 @@
+import { getPosts } from "../base/posts";
+
 const INTERNAL_GROUP_DEFINITIONS = [
   { id: "offers", label: "Offers", kinds: ["offer"], open: true },
   { id: "regions", label: "Regional pages", kinds: ["regional"] },
@@ -117,8 +119,23 @@ function groupByDefinitions(items, definitions, getItemGroup) {
 }
 
 export function groupInternalFeedItems(items) {
+  const blogItems = getPosts().map((post) => normalizeFeedItem({
+    source: "SystemPro Blog",
+    kind: "post",
+    content_type: "post",
+    origin: "internal",
+    title: post.title,
+    text: post.excerpt,
+    href: `/posts/${post.slug}`,
+  }));
+
+  // Blog content owns the post list, even when the remote feed is stale or unavailable.
+  const internalItems = items.filter((item) =>
+    isInternalFeedItem(item) && !["post", "manual"].includes(item.kind),
+  );
+
   return groupByDefinitions(
-    items.filter(isInternalFeedItem),
+    [...internalItems, ...blogItems],
     INTERNAL_GROUP_DEFINITIONS,
     (item, definition) => definition.kinds.includes(item.kind),
   );

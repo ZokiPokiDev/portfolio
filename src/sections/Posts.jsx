@@ -84,6 +84,7 @@ const Posts = () => {
         <div className="posts-title">
           <h2 id="posts-heading">Posts</h2>
           <p>Technical insights and learnings from real projects</p>
+          <Link to="/posts" className="posts-library-link">Browse all articles →</Link>
         </div>
 
         <div className="posts-nav" aria-label="Post navigation">
@@ -135,6 +136,7 @@ const Posts = () => {
                 <div className="post-card-content">
                   <h3 className="post-title">{post.title}</h3>
                   <p className="post-excerpt">{post.excerpt}</p>
+                  <span className="post-reading-time">{post.readingMinutes} min read</span>
                   <span className="post-read-more">
                     Read more
                     <span className="post-arrow" aria-hidden="true">→</span>

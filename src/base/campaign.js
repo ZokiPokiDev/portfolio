@@ -1,6 +1,7 @@
 export const servicePackages = [
   {
     id: "audit",
+    projectType: "Modernization audit",
     title: "Modernization Audit",
     timeframe: "5-7 days",
     description: "A focused review of an existing app, workflow, or platform before committing to a larger rebuild.",
@@ -14,6 +15,7 @@ export const servicePackages = [
   },
   {
     id: "rescue",
+    projectType: "Rescue sprint",
     title: "Rescue Sprint",
     timeframe: "2-4 weeks",
     description: "Stabilize an unfinished or unreliable web app, SaaS platform, API layer, or deployment setup.",
@@ -27,6 +29,7 @@ export const servicePackages = [
   },
   {
     id: "ai-pilot",
+    projectType: "AI / RAG pilot",
     title: "AI Integration Pilot",
     timeframe: "2-6 weeks",
     description: "Build a narrow AI workflow around documents, support knowledge, reports, or internal operations.",

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import InternalLink from "./InternalLink";
 import { useSignalFeed } from "../hooks/useSignalFeed";
 import {
     formatEngagement,
@@ -38,7 +39,7 @@ const treeData = [
         ],
     },
     { id: "tech-stack", label: "Tech Stack", link: "#tech-stack" },
-    { id: "posts", label: "Posts", link: "#posts" },
+    { id: "posts", label: "Posts", link: "/posts" },
     {
         id: "projects",
         label: "Projects",
@@ -87,12 +88,6 @@ function TreeNode({ node, expanded, toggle }) {
     const handleAnchorClick = (e) => {
         if (hasChildren) {
             handleExpand(e);
-        } else if (node.link && node.link.startsWith("#")) {
-            e.preventDefault();
-            const el = document.getElementById(node.link.substring(1));
-            if (el) {
-                el.scrollIntoView({ behavior: "smooth", block: "start" });
-            }
         }
     };
 
@@ -110,14 +105,14 @@ function TreeNode({ node, expanded, toggle }) {
                     </span>
                 )}
                 {node.link ? (
-                    <a
+                    <InternalLink
                         href={node.link}
                         className="tree-label"
                         onClick={handleAnchorClick}
                         tabIndex={0}
                     >
                         {node.label}
-                    </a>
+                    </InternalLink>
                 ) : (
                     <span
                         className="tree-label"
@@ -188,8 +183,8 @@ const SitemapTree = () => {
                                         <span className="feed-group-count">{group.items.length}</span>
                                     </summary>
                                     <div className="featured-link-list">
-                                        {group.items.map((item) => (
-                                            <a
+                                        {(group.id === "posts" ? group.items.slice(0, 3) : group.items).map((item) => (
+                                            <InternalLink
                                                 className="featured-link-card"
                                                 data-content-type={item.content_type}
                                                 href={item.href}
@@ -198,8 +193,13 @@ const SitemapTree = () => {
                                                 <span className="feed-kind">{getContentTypeLabel(item)}</span>
                                                 <strong>{item.title}</strong>
                                                 <span className="feed-arrow" aria-hidden="true">→</span>
-                                            </a>
+                                            </InternalLink>
                                         ))}
+                                        {group.id === "posts" && (
+                                            <InternalLink className="all-signals-link" href="/posts">
+                                                View all {group.items.length} posts <span aria-hidden="true">→</span>
+                                            </InternalLink>
+                                        )}
                                     </div>
                                 </details>
                             ))}
@@ -275,9 +275,9 @@ const SitemapTree = () => {
                             );
                         })}
                     </div>
-                    <a className="all-signals-link" href="#live-signals">
+                    <InternalLink className="all-signals-link" href="/#live-signals">
                         View all updates <span aria-hidden="true">→</span>
-                    </a>
+                    </InternalLink>
                 </div>
             </section>
             <a className="rail-cta" href="mailto:panev.zoran.te@gmail.com">

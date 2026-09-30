@@ -1,5 +1,3 @@
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
 import Hero from '../sections/Hero';
 import ModernizationPath from '../sections/ModernizationPath';
 import ServicePackages from '../sections/ServicePackages';
@@ -16,23 +14,6 @@ import GetInTouch from '../sections/GetInTouch';
 import Seo, { seoConfig } from '../components/Seo';
 
 const HomePage = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    if (location.hash !== '#posts') return undefined;
-
-    const frame = window.requestAnimationFrame(() => {
-      const postsSection = document.getElementById('posts');
-      const postsSlider = postsSection?.querySelector('[data-posts-slider]');
-      if (!postsSection || !postsSlider) return;
-
-      postsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      postsSlider.focus({ preventScroll: true });
-    });
-
-    return () => window.cancelAnimationFrame(frame);
-  }, [location.hash]);
-
   return (
     <div className="home-page">
       <Seo {...seoConfig.homepage} />

@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { servicePackages } from "../base/campaign";
 import { getAttribution, trackEvent } from "../hooks/useCampaignTracking";
 
 const initialForm = {
@@ -14,8 +16,16 @@ const initialForm = {
 };
 
 const LeadCapture = () => {
+  const [searchParams] = useSearchParams();
+  const requestedType = servicePackages.find((service) => service.id === searchParams.get('package'))?.projectType;
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState("idle");
+
+  useEffect(() => {
+    if (requestedType) {
+      setForm((current) => ({ ...current, project_type: requestedType }));
+    }
+  }, [requestedType]);
 
   function updateField(event) {
     const { name, value } = event.target;
@@ -158,9 +168,14 @@ const LeadCapture = () => {
           <button type="submit" disabled={status === "sending"}>
             {status === "sending" ? "Sending..." : "Discuss the project"}
           </button>
-          <span className={`lead-status ${status}`}>
+          <span className={`lead-status ${status}`} role="status" aria-live="polite" aria-atomic="true">
             {status === "sent" && "Request received. We will review it and reply shortly."}
-            {status === "error" && "We couldn't send your request right now. Please contact us directly by email and we'll reply shortly."}
+            {status === "error" && <>
+              We couldn't send your request right now.{' '}
+              <a href={`mailto:panev.zoran.te@gmail.com?subject=${encodeURIComponent(`Project enquiry: ${form.project_type}`)}&body=${encodeURIComponent(form.message)}`}>
+                Email your project details directly
+              </a>.
+            </>}
           </span>
         </div>
       </form>

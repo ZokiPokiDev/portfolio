@@ -2,22 +2,27 @@ import { useEffect, useState } from 'react';
 import './ThemeSwitch.css';
 
 const ThemeSwitch = () => {
-  const [theme, setTheme] = useState('light');
+  const [theme, setTheme] = useState(() => {
+    if (typeof window === 'undefined') return 'light';
 
-  // On mount, check localStorage or system preference
-  useEffect(() => {
-    const stored = localStorage.getItem('theme');
-    if (stored) {
-      setTheme(stored);
-    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      setTheme('dark');
+    try {
+      const stored = window.localStorage.getItem('theme');
+      if (stored === 'light' || stored === 'dark') return stored;
+    } catch {
+      // Use the system preference if browser storage is unavailable.
     }
-  }, []);
+
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  });
 
   // Update localStorage and body class on change
   useEffect(() => {
     document.body.classList.toggle('dark-theme', theme === 'dark');
-    localStorage.setItem('theme', theme);
+    try {
+      window.localStorage.setItem('theme', theme);
+    } catch {
+      // The selected theme still applies when browser storage is unavailable.
+    }
   }, [theme]);
 
   const toggleTheme = () => setTheme(theme === 'light' ? 'dark' : 'light');

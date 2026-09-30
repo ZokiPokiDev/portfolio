@@ -10,15 +10,6 @@
     "href": "#packages"
   },
   {
-    "source": "Build log",
-    "kind": "post",
-    "content_type": "post",
-    "origin": "internal",
-    "title": "Production recovery and infrastructure notes",
-    "text": "Plesk, Docker, certificates, memory pressure, nginx routing, and practical operations work for small business systems.",
-    "href": "#get-in-touch"
-  },
-  {
     "source": "Offer / AI",
     "kind": "offer",
     "content_type": "offer",

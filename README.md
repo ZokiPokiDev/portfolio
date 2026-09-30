@@ -6,6 +6,14 @@ Keep runtime credentials in the repository-root `.env` (copy `.env.example` as a
 
 Run `npm run dev` to start both the PHP API on port 8787 and Vite. Vite proxies `/api` requests to PHP, so the live-signal feed uses the configured providers during development.
 
+## Production build
+
+Run `npm run build` to produce `dist/`. The build also writes `dist/posts/<slug>/index.html` with each article's title, description, canonical URL, social metadata, and BlogPosting structured data. Serve these files before the SPA fallback so direct article links expose their metadata without JavaScript. Article content is still rendered by React.
+
+Blog Markdown lives in `src/content/posts/`. Add `publishedAt: YYYY-MM-DD` when the publication date is known; reading time is calculated automatically. The sidebar displays the first three articles in the catalog order and links to `/posts`.
+
+The posts library supports full-text search and a topic filter, stored in the URL as `q` and `tag` (for example, `/posts?q=delivery&tag=Agents`). Search terms are case insensitive and all terms must match. Opening an article from the library preserves the filters in its “All Posts” return link. The build generates `dist/posts/index.html` with library metadata alongside the article pages.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

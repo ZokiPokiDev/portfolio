@@ -1,9 +1,9 @@
 .app-container {
   font-family: Inter, 'Segoe UI', Arial, sans-serif;
-  max-width: 900px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 2rem;
+  box-sizing: border-box;
+  width: var(--content-width);
+  margin: 0;
+  padding: 2rem 2rem 5rem;
   background: var(--container-bg);
   color: var(--text);
   position: relative;
@@ -16,19 +16,14 @@
 /* Tablet: a bit more padding */
 @media (max-width: 600px) {
   .app-container {
-    padding: 1rem;
+    padding: 1rem 1rem 5rem;
     /* margin: 1rem; */
   }
 }
 
-@media (max-width: 1000px) {
-  section {
-    margin-right: 55px;
-  }
-}
-
-@media (min-width: 1400px) {
-  
+.route-loading {
+  min-height: 50vh;
+  color: var(--muted-text);
 }
 
 .hero {
@@ -735,7 +730,8 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
+  box-sizing: border-box;
+  width: var(--content-width);
   background: var(--primary-bg);
   z-index: 1000;
   padding: 1em;

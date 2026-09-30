@@ -6,6 +6,7 @@ const caseStudies = [
   {
     id: 'ktm-dealer-platform',
     slug: 'ktm-dealer-platform',
+    projectId: 'ktm',
     title: 'KTM Motor-Dealer Platform & Eshop',
     client: 'Automotive dealer and e-commerce platform',
     industry: 'Automotive / E-Commerce',
@@ -36,6 +37,7 @@ const caseStudies = [
   {
     id: 'dach-job-portal',
     slug: 'dach-job-portal',
+    projectId: 'dach',
     title: 'Leading DACH Job Portal',
     client: 'Job search and recruitment platform, DACH region',
     industry: 'SaaS / Recruitment',
@@ -70,6 +72,7 @@ const caseStudies = [
   {
     id: 'ai-pdf-reader',
     slug: 'ai-pdf-reader',
+    projectId: 'pdf-reader',
     title: 'AI PDF Reader App & Web (SaaS)',
     client: 'Founder-built SaaS product',
     industry: 'AI / SaaS',
@@ -190,8 +193,8 @@ const CaseStudiesPage = () => {
             </div>
 
             <footer className="case-footer">
-              <Link to={`/case-studies/${study.slug}`} className="read-more-link">
-                Read full case study →
+              <Link to={`/projects/${study.projectId}`} className="read-more-link">
+                View project and screenshots →
               </Link>
             </footer>
           </article>
@@ -200,9 +203,9 @@ const CaseStudiesPage = () => {
 
       <footer className="case-studies-footer">
         <p>Want to discuss a similar project for your business?</p>
-        <a href="/#lead-capture" className="cta-button">
+        <Link to="/#lead-capture" className="cta-button">
           Get in Touch
-        </a>
+        </Link>
       </footer>
     </div>
   );

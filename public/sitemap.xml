@@ -7,6 +7,31 @@
     <changefreq>weekly</changefreq>
   </url>
 
+  <!-- Blog Posts -->
+  <url>
+    <loc>https://www.system-pro.tech/posts</loc>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.system-pro.tech/posts/ai-agents-startup-business</loc>
+    <lastmod>2026-09-30</lastmod>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.system-pro.tech/posts/distributed-ai-agent-delivery</loc>
+    <lastmod>2026-09-30</lastmod>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.system-pro.tech/posts/declarative-architecture-vs-imperative</loc>
+    <lastmod>2026-09-30</lastmod>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+
   <!-- Service Pages -->
   <url>
     <loc>https://www.system-pro.tech/services/ai-integration</loc>

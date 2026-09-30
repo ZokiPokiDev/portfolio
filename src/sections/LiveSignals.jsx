@@ -1,4 +1,5 @@
 import { useSignalFeed } from "../hooks/useSignalFeed";
+import InternalLink from "../components/InternalLink";
 import {
   formatEngagement,
   getContentTypeLabel,
@@ -44,13 +45,13 @@ const LiveSignals = () => {
                   <summary>
                     <span className="main-feed-summary-copy">
                       <strong>{group.label}</strong>
-                      <small>Services and selected work</small>
+                      <small>{group.id === "posts" ? "Latest articles and technical insights" : "Services and selected work"}</small>
                     </span>
                     <span className="main-feed-count">{group.items.length}</span>
                   </summary>
                   <div className="compact-signal-list">
                     {group.items.map((item) => (
-                      <a
+                      <InternalLink
                         className="compact-signal-row"
                         data-content-type={item.content_type}
                         href={item.href}
@@ -62,7 +63,7 @@ const LiveSignals = () => {
                           <small>{item.text}</small>
                         </span>
                         <span className="compact-signal-action" aria-hidden="true">→</span>
-                      </a>
+                      </InternalLink>
                     ))}
                   </div>
                 </details>

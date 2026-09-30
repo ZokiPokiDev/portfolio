@@ -27,6 +27,13 @@
   font-size: 1rem;
 }
 
+.posts-library-link {
+  display: inline-block;
+  margin-top: 0.65rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
 .posts-nav,
 .posts-nav-buttons {
   display: flex;
@@ -152,7 +159,7 @@
 
 .post-slide {
   min-width: 0;
-  height: 220px;
+  height: 260px;
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
@@ -221,6 +228,11 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   transition: gap 0.16s ease;
+}
+
+.post-reading-time {
+  color: var(--muted-text);
+  font-size: 0.78rem;
 }
 
 .post-card:hover .post-read-more,

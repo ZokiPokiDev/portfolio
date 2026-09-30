@@ -93,6 +93,8 @@ const ProjectPage = () => {
                                 key={idx}
                                 src={img}
                                 alt={`Collage ${idx + 1}`}
+                                loading="lazy"
+                                decoding="async"
                                 className={`collage-img collage-img-${idx}`}
                             />
                         ))}
@@ -118,6 +120,8 @@ const ProjectPage = () => {
                                         key={realIdx}
                                         src={img}
                                         alt={`${project.name} screenshot ${realIdx + 1}`}
+                                        loading="lazy"
+                                        decoding="async"
                                         className="gallery-img"
                                         onClick={() => openModal(realIdx)}
                                         style={{ cursor: 'pointer' }}

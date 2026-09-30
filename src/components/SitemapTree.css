@@ -16,6 +16,10 @@
     backdrop-filter: blur(14px);
 }
 
+.dark-theme .sitemap-tree {
+    background: linear-gradient(180deg, rgba(31, 35, 43, 0.95), rgba(40, 45, 54, 0.9));
+}
+
 @media (min-width: 1200px) {
     .sitemap-tree {
         display: block;

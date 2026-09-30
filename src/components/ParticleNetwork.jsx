@@ -113,7 +113,8 @@ const LAND_MASSES = [
 ];
 
 function getSideWidth() {
-  return Math.max(window.innerWidth - 900, 320);
+  const contentWidth = document.querySelector('.app-container')?.getBoundingClientRect().width || window.innerWidth;
+  return Math.max(window.innerWidth - contentWidth, 320);
 }
 
 function clamp(value, min, max) {
@@ -739,7 +740,7 @@ function ParticleNetwork() {
       style={{
         position: "fixed",
         top: 0,
-        left: "960px",
+        left: "var(--content-width)",
         zIndex: 0,
         pointerEvents: "none",
       }}

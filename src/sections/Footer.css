@@ -9,8 +9,8 @@ footer.footer {
     position: fixed;
     left: 0;
     bottom: 0;
-    width: 100%;
-    max-width: 900px;
+    box-sizing: border-box;
+    width: var(--content-width);
     background: var(--footer-bg);
     color: var(--footer-text);
     text-align: center;

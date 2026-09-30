@@ -1,9 +1,8 @@
-import { useParams, Link } from 'react-router-dom';
+import { useParams, useLocation, Link } from 'react-router-dom';
 import { getPostBySlug, getPosts } from '../base/posts';
 import Seo from '../components/Seo';
+import InternalLink from '../components/InternalLink';
 import './PostPage.css';
-
-const allPostsTarget = { pathname: '/', hash: '#posts' };
 
 const isUnorderedListItem = (line) => /^\s*[-*+]\s+/.test(line);
 const isOrderedListItem = (line) => /^\s*\d+[.)]\s+/.test(line);
@@ -31,7 +30,7 @@ const renderInlineMarkdown = (text) => {
     if (link) {
       const [, label, href] = link;
       const safeHref = /^(?:https?:|mailto:|\/|#)/i.test(href);
-      return safeHref ? <a key={index} href={href}>{label}</a> : label;
+      return safeHref ? <InternalLink key={index} href={href}>{label}</InternalLink> : label;
     }
 
     if ((token.startsWith('*') && token.endsWith('*')) || (token.startsWith('_') && token.endsWith('_'))) {
@@ -131,6 +130,9 @@ const MarkdownContent = ({ content }) => {
 
 const PostPage = () => {
   const { slug } = useParams();
+  const location = useLocation();
+  const librarySearch = location.state?.librarySearch || '';
+  const allPostsTarget = { pathname: '/posts', search: librarySearch ? `?${librarySearch}` : '' };
   const post = getPostBySlug(slug);
   const allPosts = getPosts();
 
@@ -155,7 +157,8 @@ const PostPage = () => {
       <Seo 
         title={post.title}
         description={post.excerpt}
-        url={`https://yourdomain.com/posts/${post.slug}`}
+        canonical={`https://www.system-pro.tech/posts/${post.slug}`}
+        ogType="article"
       />
       
       <article className="box-card">
@@ -165,6 +168,15 @@ const PostPage = () => {
           </Link>
           <h1 style={{ margin: '0.5rem 0', color: 'var(--primary)' }}>{post.title}</h1>
           <p style={{ margin: 0, color: 'var(--muted-text)', fontSize: '1.08rem' }}>{post.excerpt}</p>
+          <div className="post-meta">
+            <span>Zoran Panev</span>
+            {post.publishedAt && (
+              <time dateTime={post.publishedAt}>
+                {new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${post.publishedAt}T00:00:00Z`))}
+              </time>
+            )}
+            <span>{post.readingMinutes} min read</span>
+          </div>
         </header>
 
         <div className="post-content">
@@ -196,6 +208,11 @@ const PostPage = () => {
         )}
 
         <footer style={{ marginTop: '2rem', paddingTop: '1rem', borderTop: '1px solid var(--default-border)' }}>
+          <div className="post-contact">
+            <h2>Working through a similar challenge?</h2>
+            <p>Share your project context and let’s discuss a practical next step.</p>
+            <Link to="/#lead-capture" className="hero-cta primary">Discuss a similar project →</Link>
+          </div>
           <Link to={allPostsTarget} className="text-link" style={{ fontSize: '0.9rem', fontWeight: 600 }}>
             ← All Posts
           </Link>
@@ -210,10 +227,11 @@ const PostPage = () => {
               <Link 
                 key={related.slug} 
                 to={`/posts/${related.slug}`}
+                state={{ librarySearch }}
                 className="post-card"
                 style={{ height: '100%' }}
               >
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', padding: '1.2rem', height: '100%' }}>
+                <div className="post-card-content">
                   <h4 style={{ margin: 0, color: 'var(--text)', fontWeight: 800, lineHeight: 1.3 }}>{related.title}</h4>
                   <p style={{ margin: 0, color: 'var(--muted-text)', fontSize: '0.9rem', lineHeight: 1.45, flex: 1 }}>
                     {related.excerpt}

@@ -124,6 +124,8 @@ const Projects = () => {
                                         src={project.image}
                                         alt=""
                                         className="project-logo"
+                                        loading="lazy"
+                                        decoding="async"
                                     />
                                 )}
                                 <span className="project-main">
