@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { industries } from "../sections/Industries";
 import { useParams } from "react-router-dom";
-import './IndustryPage.css';
 import Seo, { seoConfig } from "../components/Seo";
 
 const IndustryPage = () => {
